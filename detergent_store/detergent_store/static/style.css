@@ -1,0 +1,236 @@
+
+/* style.css */
+
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #f8fbff;
+    color: #263238;
+}
+
+/* Header */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background: white;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.07);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    color: #087fcb;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #263238;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #0099e5;
+}
+
+.btn-nav {
+    background: #078bd0;
+    color: white !important;
+    padding: 11px 22px;
+    border-radius: 30px;
+}
+
+.btn-nav:hover {
+    background: #0066a3;
+    transform: translateY(-2px);
+}
+
+/* Hero Section */
+.hero {
+    min-height: 580px;
+    display: flex;
+    align-items: center;
+    padding: 80px 10%;
+    background:
+        linear-gradient(110deg,
+        rgba(0, 65, 120, 0.88),
+        rgba(0, 160, 210, 0.55)),
+        url('https://images.unsplash.com/photo-1517677208171-0bc6725a3e60?auto=format&fit=crop&w=1600&q=85');
+
+    background-size: cover;
+    background-position: center;
+    color: white;
+}
+
+.hero-content {
+    max-width: 650px;
+    animation: slideUp 1s ease;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 5vw, 65px);
+    line-height: 1.2;
+    margin-bottom: 25px;
+    font-weight: 800;
+}
+
+.hero h1 span {
+    color: #a9f4ff;
+}
+
+.hero p {
+    font-size: 17px;
+    line-height: 1.8;
+    margin-bottom: 35px;
+    color: #f1faff;
+}
+
+.btn-primary {
+    display: inline-block;
+    background: #ffffff;
+    color: #0079b9;
+    padding: 14px 35px;
+    border-radius: 35px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: 0.3s;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+}
+
+.btn-primary:hover {
+    background: #a9f4ff;
+    transform: translateY(-5px);
+}
+
+/* Features Section */
+.features {
+    padding: 85px 8%;
+    text-align: center;
+}
+
+.features h2 {
+    font-size: 36px;
+    color: #087fcb;
+    margin-bottom: 50px;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.feature-card {
+    background: white;
+    padding: 40px 25px;
+    border-radius: 18px;
+    box-shadow: 0 8px 30px rgba(0, 100, 150, 0.08);
+    transition: 0.4s;
+    border-bottom: 4px solid transparent;
+}
+
+.feature-card:hover {
+    transform: translateY(-12px);
+    border-bottom-color: #00a6e8;
+    box-shadow: 0 15px 35px rgba(0, 130, 190, 0.18);
+}
+
+.feature-card h3 {
+    font-size: 20px;
+    color: #087fcb;
+    margin-bottom: 18px;
+}
+
+.feature-card p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #65747e;
+}
+
+/* Footer */
+footer {
+    background: #063b61;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    font-size: 14px;
+}
+
+/* Animation */
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+        padding: 18px;
+    }
+
+    nav {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero {
+        min-height: 500px;
+        padding: 60px 7%;
+    }
+
+    .hero h1 {
+        font-size: 40px;
+    }
+
+    .features {
+        padding: 60px 6%;
+    }
+
+    .features h2 {
+        font-size: 28px;
+    }
+
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
